@@ -1,0 +1,58 @@
+{
+  "dataset_dir": "data",
+  "categories": ["apex"],
+  "image_size": 224,
+  "bgr_to_rgb": false,
+
+  "model": {
+    "backbone": "resnet18",
+    "pretrained": true
+  },
+
+  "train": {
+    "epochs": 20,
+    "batch_size": 8,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "val_fraction": 0.2,
+    "seed": 42,
+    "random_hflip": true,
+    "color_jitter": 0.2,
+    "patience": 5,
+    "num_workers": 0,
+    "device": "auto",
+    "amp": false
+  },
+
+  "export": {
+    "checkpoint": "runs/checkpoints/best.pth",
+    "output": "runs/models/road_following.onnx",
+    "opset": 11
+  },
+
+  "camera": {
+    "kind": "csi",
+    "width": 224,
+    "height": 224,
+    "fps": 30,
+    "index": 0
+  },
+
+  "runtime": {
+    "onnx_path": "runs/models/road_following.onnx",
+    "providers": [
+      "TensorrtExecutionProvider",
+      "TensorRTExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "category": "apex",
+    "steering_gain": 0.75,
+    "steering_bias": 0.0,
+    "steering_smoothing": 0.2,
+    "throttle": 0.15,
+    "show_preview": true,
+    "max_fps": 30,
+    "print_every": 30
+  }
+}

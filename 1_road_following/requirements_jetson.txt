@@ -1,0 +1,13 @@
+# Trên JetCard/JetPack 4.5.1: torch, torchvision, jetcam, jetracer thường có sẵn.
+# Nếu chưa có, cài riêng theo hướng dẫn của NVIDIA-AI-IOT (jetcam, jetracer).
+numpy
+Pillow
+opencv-python
+onnx
+# Chọn 1 trong 2 dòng dưới tuỳ bản build cho Jetson của bạn:
+onnxruntime-gpu
+# onnxruntime
+# Chỉ cần cho notebook widget thu thập ảnh:
+ipywidgets
+traitlets
+jupyter_clickable_image_widget

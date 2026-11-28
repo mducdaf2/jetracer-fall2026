@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pth
+*.onnx
+*.csv
+data/*
+!data/README.md
+!data/.gitkeep
+runs/*.jpg
+runs/checkpoints/*
+!runs/checkpoints/.gitkeep
+runs/models/*
+!runs/models/.gitkeep
+runs/logs/*
+!runs/logs/.gitkeep
+.ipynb_checkpoints/
